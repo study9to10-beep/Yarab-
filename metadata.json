@@ -1,0 +1,6 @@
+{
+  "name": "Porha Guru",
+  "description": "A classic study tracker with witty Assamese roast reminders, custom topics, daily timer, and progress dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

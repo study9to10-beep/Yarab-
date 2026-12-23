@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User study preferences, Assamese roast intensity, script mode, rival comparison label, and reminder schedule.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name or nickname used in Assamese roasts (1-60 chars)."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Target daily study time in minutes (15-720)."
+        },
+        "roastIntensity": {
+          "type": "string",
+          "enum": ["MILD", "SPICY", "SAVAGE"],
+          "description": "Intensity level for Assamese roast reminders."
+        },
+        "scriptMode": {
+          "type": "string",
+          "enum": ["ASSAMESE", "BOTH", "ROMAN"],
+          "description": "Preferred script rendering for roasts and reminders."
+        },
+        "rivalName": {
+          "type": "string",
+          "description": "Neighbor or topper persona compared against in roasts (1-40 chars)."
+        },
+        "remindersEnabled": {
+          "type": "boolean",
+          "description": "Whether scheduled study roast notifications are enabled."
+        },
+        "reminderHour": {
+          "type": "integer",
+          "description": "Daily roast reminder hour (0-23)."
+        },
+        "reminderMinute": {
+          "type": "integer",
+          "description": "Daily roast reminder minute (0-59)."
+        },
+        "reminderIntervalHours": {
+          "type": "integer",
+          "description": "Repeat interval in hours for study roasts (1-24)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last updated timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyGoalMinutes",
+        "roastIntensity",
+        "scriptMode",
+        "rivalName",
+        "remindersEnabled",
+        "reminderHour",
+        "reminderMinute",
+        "reminderIntervalHours",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTopic": {
+      "title": "StudyTopic",
+      "description": "Custom study topic created by the user with target minutes and cumulative stats.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Topic title (1-80 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Academic category (1-40 chars)."
+        },
+        "targetMinutesPerDay": {
+          "type": "integer",
+          "description": "Daily target in minutes (5-480)."
+        },
+        "totalMinutes": {
+          "type": "integer",
+          "description": "Lifetime minutes studied for this topic (0-1000000)."
+        },
+        "sessionsCount": {
+          "type": "integer",
+          "description": "Total completed sessions for this topic (0-100000)."
+        },
+        "lastStudiedDate": {
+          "type": "string",
+          "description": "Last studied local ISO date key yyyy-MM-dd or empty string."
+        },
+        "accentKey": {
+          "type": "string",
+          "enum": ["CRIMSON", "BRASS", "FOREST", "SLATE", "PLUM"],
+          "description": "Classic palette accent tag for the topic card."
+        },
+        "archived": {
+          "type": "boolean",
+          "description": "Whether the topic is archived."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last updated timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "targetMinutesPerDay",
+        "totalMinutes",
+        "sessionsCount",
+        "lastStudiedDate",
+        "accentKey",
+        "archived",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed study session logged against a topic for daily progress and analytics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Document ID of the associated StudyTopic (1-128 chars)."
+        },
+        "topicName": {
+          "type": "string",
+          "description": "Snapshot of topic name at session time (1-80 chars)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Session duration in minutes (1-720)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local date string formatted as yyyy-MM-dd."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional brief reflection or pages covered (0-300 chars)."
+        },
+        "roastUsed": {
+          "type": "string",
+          "description": "Optional Assamese roast line that prompted the session (0-300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "topicId",
+        "topicName",
+        "durationMinutes",
+        "dateKey",
+        "createdAt"
+      ]
+    },
+    "CustomRoast": {
+      "title": "CustomRoast",
+      "description": "User-authored Assamese roast and comparison reminder line.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "assameseText": {
+          "type": "string",
+          "description": "Roast line in Assamese script (1-280 chars)."
+        },
+        "romanText": {
+          "type": "string",
+          "description": "Optional Romanized Assamese transliteration (0-280 chars)."
+        },
+        "comparisonLabel": {
+          "type": "string",
+          "description": "Optional rival comparison tag (0-80 chars)."
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["MILD", "SPICY", "SAVAGE"],
+          "description": "Intensity level of the custom roast."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "assameseText",
+        "intensity",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Stores the user's single settings document at docId = 'settings'."
+    },
+    "/users/{userId}/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/StudyTopic" },
+      "description": "Custom study topics owned by the authenticated user."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Logged study sessions owned by the authenticated user."
+    },
+    "/users/{userId}/roasts/{roastId}": {
+      "schema": { "$ref": "#/entities/CustomRoast" },
+      "description": "User-authored custom Assamese roast reminders."
+    }
+  }
+}

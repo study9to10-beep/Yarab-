@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Porha Guru</string>
+    <string name="tagline_classic">Assamese Study Ledger &amp; Tough-Love Reminders</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_dashboard">Ledger</string>
+    <string name="nav_topics">Topics</string>
+    <string name="nav_timer">Study</string>
+    <string name="nav_roasts">Roasts</string>
+    <string name="nav_settings">Settings</string>
+    <string name="notification_channel_name">Assamese Study Roasts</string>
+    <string name="notification_channel_desc">Tough-love Assamese reminders and neighbor comparisons to keep you studying.</string>
+    <string name="test_roast_notification">Send Roast Notification</string>
+    <string name="new_roast">Next Roast</string>
+    <string name="add_topic">Add Topic</string>
+    <string name="add_custom_roast">Add Custom Roast</string>
+    <string name="log_session">Save Session</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="cd_app_emblem">Porha Guru classic study emblem</string>
+    <string name="cd_study_banner">Vintage scholar study desk with Assam tea</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_refresh_roast">Show another Assamese roast</string>
+    <string name="cd_send_notification">Send roast notification now</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_edit_item">Edit item</string>
+    <string name="cd_start_timer">Start study timer</string>
+    <string name="cd_pause_timer">Pause study timer</string>
+    <string name="cd_reset_timer">Reset timer</string>
+    <string name="cd_save_session">Finish and save session</string>
+    <string name="cd_archive_topic">Archive or unarchive topic</string>
+</resources>
